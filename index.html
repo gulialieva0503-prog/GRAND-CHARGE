@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grand Charge — Avtosalon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #2c600785;
+      --red: #d8d2ca;
+      --red-dark: #1ab751;
+      --white: #e7f1e8;
+      --gray: #e8d8d8;
+      --muted: #dedbe9;
+      --gold: #c8a96e;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--red);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(232,0,15,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    }
+    body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 20px; height: 20px; background: var(--gold); }
+    body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 56px; height: 56px; border-color: var(--gold); }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 60px;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+      backdrop-filter: blur(2px);
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .logo span { color: var(--red); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+    }
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 300;
+      transition: color 0.3s;
+    }
+    nav ul a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 10px 24px !important;
+      letter-spacing: 2px;
+      font-size: 12px !important;
+      transition: background 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--red-dark) !important; color: var(--white) !important; }
+
+    /* HERO */
+    #hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(232,0,15,0.08) 0%, transparent 70%),
+        linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #0a0a0a 100%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(232,0,15,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,0,15,0.05) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+
+    .hero-number {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(200px, 30vw, 420px);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(232,0,15,0.12);
+      line-height: 1;
+      user-select: none;
+      animation: floatNum 6s ease-in-out infinite;
+    }
+
+    @keyframes floatNum {
+      0%, 100% { transform: translateY(-50%) translateX(0); }
+      50% { transform: translateY(-52%) translateX(-10px); }
+    }
+
+    .hero-car {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 58%;
+      max-width: 900px;
+      animation: carReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes carReveal {
+      from { opacity: 0; transform: translateY(-45%) translateX(100px); }
+      to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+    }
+
+    /* SVG Car illustration */
+    .car-svg-wrap {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 55%;
+      animation: carReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+      filter: drop-shadow(0 20px 60px rgba(232,0,15,0.25));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 0 60px 80px;
+      max-width: 600px;
+      animation: slideUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 9vw, 130px);
+      line-height: 0.9;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title em {
+      color: var(--red);
+      font-style: normal;
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 380px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 16px 36px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: none;
+      transition: background 0.3s, transform 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+    .btn-ghost {
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 15px 36px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: none;
+      transition: border-color 0.3s, color 0.3s;
+      text-decoration: none;
+      display: inline-block;
+      background: transparent;
+    }
+    .btn-ghost:hover { border-color: var(--white); }
+
+    .hero-stats {
+      position: absolute;
+      right: 60px;
+      bottom: 80px;
+      display: flex;
+      gap: 48px;
+      z-index: 10;
+      animation: slideUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+    }
+
+    .stat-item { text-align: right; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-num span { color: var(--red); }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--red);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { width: 40px; }
+      50% { width: 70px; }
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--red);
+      padding: 14px 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 4px;
+      padding: 0 40px;
+      color: rgba(255,255,255,0.9);
+      flex-shrink: 0;
+    }
+    .marquee-dot {
+      color: rgba(255,255,255,0.4);
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* SECTION COMMON */
+    section { padding: 120px 60px; }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    /* CARS GRID */
+    #cars { background: var(--black); }
+
+    .cars-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+    }
+
+    .cars-filter {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--muted);
+      cursor: none;
+      transition: all 0.3s;
+      font-family: 'Barlow', sans-serif;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .car-card {
+      position: relative;
+      background: var(--gray);
+      overflow: hidden;
+      group: true;
+      cursor: none;
+    }
+
+    .car-card:first-child {
+      grid-column: 1 / 3;
+    }
+
+    .car-img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #1a1a1a;
+    }
+
+    .car-card:first-child .car-img { height: 480px; }
+
+    .car-card:hover .car-img { transform: scale(1.06); }
+
+    /* Colored car placeholder via gradient */
+    .car-placeholder {
+      width: 100%;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--gray);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .car-card:first-child .car-placeholder { height: 480px; }
+    .car-card:hover .car-placeholder { transform: scale(1.04); }
+
+    .car-silhouette {
+      width: 75%;
+      max-width: 480px;
+      filter: brightness(0) invert(1) opacity(0.08);
+      transition: filter 0.5s, transform 0.5s;
+    }
+    .car-card:hover .car-silhouette {
+      filter: brightness(0) invert(1) opacity(0.14);
+      transform: scale(1.05);
+    }
+
+    .car-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 80%, rgba(232,0,15,0.18), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    .car-card:hover .car-glow { opacity: 1; }
+
+    .car-info {
+      padding: 28px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .car-badge {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .car-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .car-specs {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .car-spec {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .car-spec strong {
+      display: block;
+      color: var(--white);
+      font-size: 14px;
+    }
+
+    .car-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .car-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: var(--gold);
+    }
+
+    .car-link {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .car-link::after {
+      content: '→';
+      transition: transform 0.3s;
+    }
+    .car-link:hover { color: var(--red); }
+    .car-link:hover::after { transform: translateX(4px); }
+
+    /* FEATURES */
+    #features {
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a0a0a 50%, #0f0f0f 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #features::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(232,0,15,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .features-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .features-visual {
+      position: relative;
+      height: 500px;
+    }
+
+    .feature-box {
+      position: absolute;
+      background: rgba(26,26,26,0.9);
+      border: 1px solid rgba(232,0,15,0.15);
+      padding: 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-box:nth-child(1) { top: 0; left: 0; width: 60%; }
+    .feature-box:nth-child(2) { top: 30%; right: 0; width: 55%; }
+    .feature-box:nth-child(3) { bottom: 0; left: 15%; width: 58%; }
+
+    .feature-box-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .feature-box-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .feature-box-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .features-list { display: flex; flex-direction: column; gap: 36px; }
+
+    .feature-item {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .feature-item:last-child { border-bottom: none; }
+
+    .feature-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(232,0,15,0.4);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 56px;
+    }
+
+    .feature-text h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .feature-text p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--black); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 64px;
+    }
+
+    .testimonial-card {
+      background: var(--gray);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .testimonial-card:hover { background: #1f1f1f; }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: -10px; right: 24px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 120px;
+      color: rgba(232,0,15,0.1);
+      line-height: 1;
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .star { color: var(--gold); font-size: 14px; }
+
+    .testimonial-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(245,240,235,0.8);
+      font-weight: 300;
+      font-style: italic;
+      margin-bottom: 28px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+    .author-loc {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* CONTACT */
+    #contact {
+      background: var(--red);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact::before {
+      content: 'CONTACT';
+      position: absolute;
+      right: -40px; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 200px;
+      color: rgba(0,0,0,0.15);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 6vw, 90px);
+      line-height: 0.9;
+      letter-spacing: 2px;
+      color: var(--white);
+    }
+
+    .contact-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-top: 20px;
+      margin-bottom: 40px;
+    }
+
+    .contact-details { display: flex; flex-direction: column; gap: 20px; }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .contact-icon {
+      width: 42px; height: 42px;
+      background: rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-text span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .contact-detail-text strong {
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-input {
+      width: 100%;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      padding: 16px 20px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-input::placeholder { color: rgba(255,255,255,0.4); }
+    .form-input:focus { border-color: rgba(255,255,255,0.6); }
+
+    textarea.form-input { height: 120px; resize: none; }
+
+    .btn-submit {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 18px 40px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: none;
+      transition: background 0.3s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .btn-submit:hover { background: #1a1a1a; transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      background: #050505;
+      padding: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 4px;
+    }
+    .footer-logo span { color: var(--red); }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-copy {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      nav ul { display: none; }
+      section { padding: 80px 24px; }
+      .hero-content { padding: 0 24px 100px; }
+      .hero-stats { right: 24px; bottom: 40px; gap: 24px; }
+      .stat-num { font-size: 28px; }
+      .cars-grid { grid-template-columns: 1fr; }
+      .car-card:first-child { grid-column: 1; }
+      .features-layout { grid-template-columns: 1fr; }
+      .features-visual { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-layout { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+      .footer-links { justify-content: center; }
+      .footer-copy { text-align: center; }
+      .hero-number { font-size: 140px; }
+      .scroll-indicator { left: 24px; }
+      .cars-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">GRAND <span>CHARGE</span></a>
+  <ul>
+    <li><a href="#cars">Avtomobillar</a></li>
+    <li><a href="#features">Xizmatlar</a></li>
+    <li><a href="#testimonials">Mijozlar</a></li>
+    <li><a href="#contact" class="nav-cta">Bog'lanish</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-number">GC</div>
+
+  <!-- SVG Car Illustration -->
+  <div class="car-svg-wrap">
+    <svg viewBox="0 0 900 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Car body -->
+      <defs>
+        <linearGradient id="bodyGrad" x1="0" y1="0" x2="900" y2="420" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2a2a2a"/>
+          <stop offset="50%" stop-color="#1a1a1a"/>
+          <stop offset="100%" stop-color="#111"/>
+        </linearGradient>
+        <linearGradient id="roofGrad" x1="200" y1="100" x2="700" y2="240" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#333"/>
+          <stop offset="100%" stop-color="#0f0f0f"/>
+        </linearGradient>
+        <radialGradient id="wheelGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#3a3a3a"/>
+          <stop offset="60%" stop-color="#111"/>
+          <stop offset="100%" stop-color="#222"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="softGlow">
+          <feGaussianBlur stdDeviation="12" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Ground shadow -->
+      <ellipse cx="450" cy="390" rx="380" ry="18" fill="rgba(0,0,0,0.5)"/>
+
+      <!-- Car body lower -->
+      <path d="M 80 300 Q 70 310 75 330 L 825 330 Q 830 310 820 300 L 80 300Z" fill="url(#bodyGrad)"/>
+
+      <!-- Car body main -->
+      <path d="M 100 300 L 130 220 L 220 190 L 320 165 Q 400 145 480 148 L 620 155 Q 700 160 750 190 L 800 220 L 840 300 Z" fill="url(#bodyGrad)"/>
+
+      <!-- Car roof / cabin -->
+      <path d="M 220 190 L 280 135 Q 340 110 430 108 L 550 110 Q 640 112 680 140 L 750 190 Z" fill="url(#roofGrad)"/>
+
+      <!-- Windshield -->
+      <path d="M 240 188 L 295 138 Q 340 118 430 116 L 550 118 Q 620 120 650 142 L 710 188 Z" fill="rgba(100,180,255,0.12)" stroke="rgba(100,180,255,0.2)" stroke-width="1"/>
+      <!-- Windshield glare -->
+      <path d="M 270 185 L 310 148 Q 340 130 390 125 L 440 124 L 430 138 Q 380 140 340 152 L 300 178 Z" fill="rgba(255,255,255,0.06)"/>
+
+      <!-- Rear window -->
+      <path d="M 650 145 L 700 188 L 720 188 L 680 142 Z" fill="rgba(100,180,255,0.1)" stroke="rgba(100,180,255,0.15)" stroke-width="1"/>
+
+      <!-- Doors divider -->
+      <line x1="475" y1="165" x2="455" y2="300" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+
+      <!-- Door handles -->
+      <rect x="370" y="248" width="32" height="7" rx="3.5" fill="rgba(200,169,110,0.6)"/>
+      <rect x="510" y="248" width="32" height="7" rx="3.5" fill="rgba(200,169,110,0.6)"/>
+
+      <!-- Car body lower panel accent -->
+      <path d="M 140 300 L 145 315 L 760 315 L 765 300 Z" fill="rgba(255,255,255,0.04)"/>
+
+      <!-- Front grille area -->
+      <path d="M 840 260 Q 855 270 858 290 L 855 310 L 830 310 L 820 300 L 835 250 Z" fill="#111"/>
+      <!-- Grille -->
+      <rect x="838" y="272" width="14" height="3" rx="1" fill="var(--red)" opacity="0.9" filter="url(#glow)"/>
+      <rect x="838" y="279" width="14" height="3" rx="1" fill="var(--red)" opacity="0.7" filter="url(#glow)"/>
+      <rect x="838" y="286" width="14" height="3" rx="1" fill="var(--red)" opacity="0.5" filter="url(#glow)"/>
+
+      <!-- Headlight right -->
+      <path d="M 810 240 Q 840 238 855 255 L 845 265 Q 828 258 808 260 Z" fill="rgba(255,240,200,0.15)" stroke="rgba(255,240,200,0.3)" stroke-width="0.8"/>
+      <ellipse cx="832" cy="252" rx="8" ry="5" fill="rgba(255,240,200,0.9)" filter="url(#glow)"/>
+      <!-- Headlight beam -->
+      <path d="M 850 248 L 920 220 L 920 270 L 850 258 Z" fill="rgba(255,240,180,0.04)"/>
+
+      <!-- Taillight left -->
+      <path d="M 82 250 Q 62 252 55 268 L 65 278 Q 78 272 88 268 Z" fill="rgba(232,0,15,0.2)" stroke="rgba(232,0,15,0.4)" stroke-width="0.8"/>
+      <ellipse cx="66" cy="263" rx="7" ry="4" fill="rgba(232,0,15,0.8)" filter="url(#glow)"/>
+
+      <!-- Side mirror -->
+      <path d="M 720 212 L 740 208 L 745 218 L 722 222 Z" fill="#222" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+
+      <!-- WHEEL LEFT (rear) -->
+      <circle cx="200" cy="345" r="58" fill="#0f0f0f" stroke="rgba(200,169,110,0.4)" stroke-width="3"/>
+      <circle cx="200" cy="345" r="48" fill="url(#wheelGrad)"/>
+      <circle cx="200" cy="345" r="36" fill="#0d0d0d"/>
+      <!-- Spokes -->
+      <g stroke="rgba(200,169,110,0.5)" stroke-width="3.5" stroke-linecap="round">
+        <line x1="200" y1="312" x2="200" y2="345"/>
+        <line x1="200" y1="345" x2="200" y2="378"/>
+        <line x1="167" y1="345" x2="200" y2="345"/>
+        <line x1="200" y1="345" x2="233" y2="345"/>
+        <line x1="177" y1="322" x2="200" y2="345"/>
+        <line x1="200" y1="345" x2="223" y2="368"/>
+        <line x1="223" y1="322" x2="200" y2="345"/>
+        <line x1="200" y1="345" x2="177" y2="368"/>
+      </g>
+      <circle cx="200" cy="345" r="10" fill="rgba(200,169,110,0.6)"/>
+      <circle cx="200" cy="345" r="5" fill="#222"/>
+
+      <!-- WHEEL RIGHT (front) -->
+      <circle cx="680" cy="345" r="58" fill="#0f0f0f" stroke="rgba(200,169,110,0.4)" stroke-width="3"/>
+      <circle cx="680" cy="345" r="48" fill="url(#wheelGrad)"/>
+      <circle cx="680" cy="345" r="36" fill="#0d0d0d"/>
+      <g stroke="rgba(200,169,110,0.5)" stroke-width="3.5" stroke-linecap="round">
+        <line x1="680" y1="312" x2="680" y2="345"/>
+        <line x1="680" y1="345" x2="680" y2="378"/>
+        <line x1="647" y1="345" x2="680" y2="345"/>
+        <line x1="680" y1="345" x2="713" y2="345"/>
+        <line x1="657" y1="322" x2="680" y2="345"/>
+        <line x1="680" y1="345" x2="703" y2="368"/>
+        <line x1="703" y1="322" x2="680" y2="345"/>
+        <line x1="680" y1="345" x2="657" y2="368"/>
+      </g>
+      <circle cx="680" cy="345" r="10" fill="rgba(200,169,110,0.6)"/>
+      <circle cx="680" cy="345" r="5" fill="#222"/>
+
+      <!-- Red accent stripe -->
+      <path d="M 130 298 L 820 298 L 830 302 L 120 302 Z" fill="var(--red)" opacity="0.7"/>
+
+      <!-- Chrome trim -->
+      <path d="M 130 220 L 820 220" stroke="rgba(200,169,110,0.15)" stroke-width="1"/>
+
+      <!-- Roof rack / sunroof line -->
+      <rect x="330" y="112" width="220" height="4" rx="2" fill="rgba(255,255,255,0.06)"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Toshkent Premium Avtosalon</div>
+    <h1 class="hero-title">
+      HARAKAT
+      <em>QILINGIZ</em>
+      KATTA.
+    </h1>
+    <p class="hero-sub">Grand Charge — shunchaki avtomobil emas, hayot tarzingizni o'zgartiradigan tanlov. Premium import, kafolat va maxsus moliya.</p>
+    <div class="hero-btns">
+      <a href="#cars" class="btn-primary">Kolleksiyani Ko'r</a>
+      <a href="#contact" class="btn-ghost">Test-Drive</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">500<span>+</span></div>
+      <div class="stat-label">Sotilgan</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12<span>+</span></div>
+      <div class="stat-label">Yillik Tajriba</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Mamnunlik</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Pastga suring
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">PREMIUM AVTOMOBILLAR</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">TEST DRIVE BEPUL</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">KAFOLATLI XIZMAT</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">12 OY MOLIYA</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">PREMIUM AVTOMOBILLAR</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">TEST DRIVE BEPUL</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">KAFOLATLI XIZMAT</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">12 OY MOLIYA</span><span class="marquee-item marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- CARS -->
+<section id="cars">
+  <div class="cars-header">
+    <div>
+      <div class="section-label reveal">Bizning Kolleksiya</div>
+      <div class="section-title reveal reveal-delay-1">YANGI<br>KELISHLAR</div>
+    </div>
+    <div class="cars-filter reveal">
+      <button class="filter-btn active">Hammasi</button>
+      <button class="filter-btn">Sedan</button>
+      <button class="filter-btn">SUV</button>
+      <button class="filter-btn">Sport</button>
+    </div>
+  </div>
+
+  <div class="cars-grid">
+    <!-- Card 1 – Large -->
+    <div class="car-card reveal">
+      <div class="car-placeholder">
+        <div class="car-glow"></div>
+        <svg viewBox="0 0 700 280" class="car-silhouette" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 210 L90 150 L180 120 L280 105 Q380 95 440 98 L560 105 Q640 112 680 145 L720 210Z" fill="white"/>
+          <path d="M170 148 L220 108 Q280 88 370 86 L470 88 Q550 90 590 116 L640 148Z" fill="white"/>
+          <circle cx="160" cy="235" r="38" fill="white"/>
+          <circle cx="600" cy="235" r="38" fill="white"/>
+        </svg>
+        <!-- Red accent line -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red);"></div>
+      </div>
+      <div class="car-info">
+        <span class="car-badge">✦ Bestseller</span>
+        <div class="car-name">GENESIS G80 2024</div>
+        <div class="car-specs">
+          <div class="car-spec"><strong>3.5L</strong> Dvigatel</div>
+          <div class="car-spec"><strong>375</strong> Ot kuchi</div>
+          <div class="car-spec"><strong>5.2s</strong> 0-100 km/h</div>
+          <div class="car-spec"><strong>AWD</strong> Yetkazish</div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">$68,500</div>
+          <a href="#contact" class="car-link">Buyurtma</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="car-card reveal reveal-delay-1">
+      <div class="car-placeholder">
+        <div class="car-glow"></div>
+        <svg viewBox="0 0 700 280" class="car-silhouette" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 210 L80 140 L200 108 L340 96 Q440 88 500 92 L620 102 Q680 115 720 150 L750 210Z" fill="white"/>
+          <path d="M180 138 L240 100 Q310 80 400 78 L500 80 Q580 84 620 112 L660 138Z" fill="white"/>
+          <circle cx="155" cy="232" r="40" fill="white"/>
+          <circle cx="610" cy="232" r="40" fill="white"/>
+        </svg>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red);"></div>
+      </div>
+      <div class="car-info">
+        <span class="car-badge">🔥 Yangi</span>
+        <div class="car-name">BMW X5 M50i</div>
+        <div class="car-specs">
+          <div class="car-spec"><strong>4.4L</strong> Dvigatel</div>
+          <div class="car-spec"><strong>530</strong> Ot kuchi</div>
+          <div class="car-spec"><strong>4.1s</strong> 0-100 km/h</div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">$92,000</div>
+          <a href="#contact" class="car-link">Buyurtma</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="car-card reveal reveal-delay-2">
+      <div class="car-placeholder">
+        <div class="car-glow"></div>
+        <svg viewBox="0 0 700 280" class="car-silhouette" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 210 L75 165 L160 130 L280 110 Q380 98 450 100 L580 108 Q660 118 700 152 L740 210Z" fill="white"/>
+          <path d="M155 162 L200 125 Q265 105 370 102 L480 104 Q560 108 600 133 L640 162Z" fill="white"/>
+          <circle cx="148" cy="232" r="40" fill="white"/>
+          <circle cx="598" cy="232" r="40" fill="white"/>
+        </svg>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);"></div>
+      </div>
+      <div class="car-info">
+        <span class="car-badge" style="color:var(--gold)">⭐ Premium</span>
+        <div class="car-name">MERCEDES GLE 63</div>
+        <div class="car-specs">
+          <div class="car-spec"><strong>4.0L</strong> Dvigatel</div>
+          <div class="car-spec"><strong>612</strong> Ot kuchi</div>
+          <div class="car-spec"><strong>3.8s</strong> 0-100 km/h</div>
+        </div>
+        <div class="car-footer">
+          <div class="car-price">$115,800</div>
+          <a href="#contact" class="car-link">Buyurtma</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-layout">
+    <div>
+      <div class="section-label reveal">Nima uchun Biz?</div>
+      <div class="section-title reveal reveal-delay-1">FAQAT<br>ENG YAXSHI</div>
+      <div class="features-list">
+        <div class="feature-item reveal reveal-delay-1">
+          <div class="feature-num">01</div>
+          <div class="feature-text">
+            <h3>Rasmiy Import</h3>
+            <p>Barcha avtomobillar to'liq hujjatlar bilan, rasmiy bojxona orqali olib kelinadi. Soxta mahsulot yo'q.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal reveal-delay-2">
+          <div class="feature-num">02</div>
+          <div class="feature-text">
+            <h3>3 Yil Kafolat</h3>
+            <p>Har bir sotilgan avtomobilga 3 yillik to'liq texnik xizmat kafolati beramiz. Sizning tinchligingiz bizning mas'uliyatimiz.</p>
+          </div>
+        </div>
+        <div class="feature-item reveal reveal-delay-3">
+          <div class="feature-num">03</div>
+          <div class="feature-text">
+            <h3>Oson Moliya</h3>
+            <p>12 oydan 60 oygacha bo'lgan qulay to'lov rejalari. Minimal boshlang'ich to'lov va past foiz stavkalar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="features-visual reveal reveal-delay-2">
+      <div class="feature-box">
+        <div class="feature-box-icon">🚗</div>
+        <div class="feature-box-title">Test Drive</div>
+        <div class="feature-box-text">Xohlagan avtomobilingizni 30 daqiqa bepul sinab ko'ring. Hech qanday majburiyat yo'q.</div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-box-icon">🛡️</div>
+        <div class="feature-box-title">VIP Xizmat</div>
+        <div class="feature-box-text">24/7 support, uyingizga yetkazib berish, shaxsiy menejer. Siz uchun hamma narsa.</div>
+      </div>
+      <div class="feature-box">
+        <div class="feature-box-icon">📋</div>
+        <div class="feature-box-title">Trade-In</div>
+        <div class="feature-box-text">Eski avtomobilingizni topshiring — yangi narxiga hisoblaymiz. Tez va shaffof baholash.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label reveal">Mijozlar So'zi</div>
+  <div class="section-title reveal reveal-delay-1">ULAR<br>ISHONISHDI</div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">BMW X5 olishdan oldin 3 ta avtosalon ko'rdim. Grand Charge boshqacha — professional, halol va tez. Hujjatlar 2 kunda tayyor bo'ldi.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JA</div>
+        <div>
+          <div class="author-name">Javlon Azimov</div>
+          <div class="author-loc">Toshkent, UZ</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">Mercedes GLE ni olish jarayoni juda qulay kechdi. Kredit masalasida ham yordam berishdi. Kafolat xizmati a'lo darajada ishlayapti.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">NR</div>
+        <div>
+          <div class="author-name">Nilufar Rashidova</div>
+          <div class="author-loc">Samarqand, UZ</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">Genesis G80 — hayotimdagi eng to'g'ri tanlov. Grand Charge team bilan ishlash — bu rostdan ham VIP tajriba. Hammasiga minnatdorman!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SK</div>
+        <div>
+          <div class="author-name">Sherzod Karimov</div>
+          <div class="author-loc">Namangan, UZ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-layout">
+    <div>
+      <div class="contact-title reveal">BILAN<br>BOG'LANING</div>
+      <p class="contact-sub reveal reveal-delay-1">Savolingiz bormi? Test-drive buyurtma qilmoqchimisiz? Biz har doim siz uchun tayyormiz.</p>
+      <div class="contact-details reveal reveal-delay-2">
+        <div class="contact-detail">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail-text">
+            <span>Manzil</span>
+            <strong>Toshkent, Yunusobod tumani, Amir Temur ko'chasi 108</strong>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail-text">
+            <span>Telefon</span>
+            <strong>+998 71 200 00 00</strong>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-detail-text">
+            <span>Ish Vaqti</span>
+            <strong>Du-Shan: 09:00–20:00 | Yakshanba: 10:00–17:00</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="contact-form">
+        <div class="form-row">
+          <input type="text" class="form-input" placeholder="Ismingiz"/>
+          <input type="tel" class="form-input" placeholder="Telefon raqam"/>
+        </div>
+        <input type="text" class="form-input" placeholder="Qaysi avtomobil qiziqtiradi?"/>
+        <textarea class="form-input" placeholder="Xabaringiz..."></textarea>
+        <button class="btn-submit" onclick="this.textContent='Yuborildi ✓'; this.style.background='#111';">Xabar Yuborish</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GRAND <span>CHARGE</span></div>
+  <div class="footer-links">
+    <a href="#cars">Avtomobillar</a>
+    <a href="#features">Xizmatlar</a>
+    <a href="#testimonials">Mijozlar</a>
+    <a href="#contact">Kontakt</a>
+  </div>
+  <div class="footer-copy">© 2024 Grand Charge. Barcha huquqlar himoyalangan.</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(10,10,10,0.97)';
+      nav.style.backdropFilter = 'blur(20px)';
+    } else {
+      nav.style.background = 'linear-gradient(to bottom, rgba(10,10,10,0.95), transparent)';
+      nav.style.backdropFilter = 'blur(2px)';
+    }
+  });
+
+  // Smooth marquee duplicate for seamless loop
+  const track = document.querySelector('.marquee-track');
+  track.innerHTML += track.innerHTML;
+</script>
+</body>
+</html>
